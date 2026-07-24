@@ -1,0 +1,22 @@
+# Entornos virtuales
+venv/
+.env
+
+# Archivos de Python compilados
+__pycache__/
+*.pyc
+
+# Archivos de logs
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Otros
+.idea/
+.vscode/
+.ruff_cache/
+.heroku/
+.profile.d/
+.venv/

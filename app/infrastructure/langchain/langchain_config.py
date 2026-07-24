@@ -1,0 +1,27 @@
+from app.config import settings
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langgraph.checkpoint.memory import InMemorySaver
+from app.domain.prompts.tmk_prompt import AVA_PROMPT
+from app.infrastructure.tools.nizaCategoriesTool import classify_text
+
+
+checkpointer = InMemorySaver()
+
+
+def get_chat_openai():
+
+    model = ChatOpenAI(
+        model=settings.OPENAI_MODEL,
+        api_key=settings.OPENAI_API_KEY,
+        temperature=settings.OPENAI_TEMPERATURE,
+        timeout=30,
+    )
+    agent = create_agent(
+        model,
+        system_prompt=AVA_PROMPT,
+        tools=[classify_text],
+        checkpointer=checkpointer,
+        name="AVA",
+    )
+    return agent
