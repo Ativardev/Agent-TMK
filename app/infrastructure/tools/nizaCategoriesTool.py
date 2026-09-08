@@ -1,10 +1,10 @@
 # app/tools/classify_tool.py
-from typing import Dict, List
+from typing import Dict
 from langchain.tools import tool
 from pydantic import BaseModel, Field
-from app.adapters.output.api.get_class import GetClassAdapter
 from app.infrastructure.langchain.semantic_searcher import SemanticSearcher
-from app.domain.entities.class_ import Class_
+from app.domain.data.class_ import NIZA_CLASSES
+import json
 
 
 class ClassifyInput(BaseModel):
@@ -13,45 +13,35 @@ class ClassifyInput(BaseModel):
 
 
 class NizaCategoriesTool:
-    """Orquesta adapter + searcher para la tool"""
+    """Servicio singleton para clasificación NIZA"""
 
     def __init__(self):
-        self.adapter = GetClassAdapter()
+        self.catalogo = NIZA_CLASSES
         self.searcher = SemanticSearcher()
         self._initialized = False
 
-    async def initialize(self) -> bool:
+    async def initialize(self) -> None:
         """Inicializa TODO (UNA SOLA VEZ)"""
         if self._initialized:
-            return True
+            return
 
-        # 1. Carga catálogo
-        catalogo = await self.adapter.get_class(1)
-        if not catalogo:
-            return False
-
-        # 2. Construye embeddings
-        self.searcher.build(catalogo)
+        self.searcher.build(self.catalogo)
         self._initialized = True
-        return True
 
     async def classify(self, text: str, threshold: float = 0.40) -> Dict:
         """Clasifica texto → TODAS las clases similares"""
-        if not await self.initialize():
-            return {"success": False, "error": "No se pudo inicializar catálogo"}
+        await self.initialize()
 
         # Busca similares
         matches = self.searcher.search(text, threshold=threshold)
 
         # Mapea índices → objetos completos
-        catalogo = self.adapter.get_cache()
         results = []
         for match in matches:
-            index = match["index"]
-            class_item = catalogo[index]
+            class_item = self.catalogo[match["index"]]
             results.append(
                 {
-                    **class_item,  # Class_ completo
+                    **class_item,
                     "similarity_score": match["similarity"],
                     "confidence": match["confidence"],
                     "distance": match["distance"],
@@ -62,9 +52,13 @@ class NizaCategoriesTool:
             "success": True,
             "classes": results,
             "count": len(results),
-            "total_classes": len(catalogo),
+            "total_classes": len(self.catalogo),
             "threshold_used": threshold,
         }
+
+
+# 🔥 INSTANCIA GLOBAL (evita reconstruir embeddings en cada llamada)
+niza_service = NizaCategoriesTool()
 
 
 # 🔥 TOOL FINAL
@@ -78,16 +72,10 @@ async def classify_text(text: str, threshold: float = 0.40) -> str:
         text: "laptop dell ram gaming"
         threshold: 0.40 = ~60% similitud mínima
     """
-    service = NizaCategoriesTool()
-    result = await service.classify(text, threshold)
-
-    if not result["success"]:
-        return f"❌ Error: {result.get('error', 'Desconocido')}"
+    result = await niza_service.classify(text, threshold)
 
     if not result["classes"]:
         return f"❌ No se encontraron clases similares (threshold={threshold}). Prueba con threshold más bajo."
 
     # JSON limpio para LLM
-    import json
-
     return json.dumps(result, default=str, indent=2)
