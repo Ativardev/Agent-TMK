@@ -11,13 +11,10 @@ class ManageConversation:
             response = await self.conversation_port.handle_message(message)
         except Exception as e:
             print(e)
-            # Loguear el error y retornar mensaje de fallback
-            response = {
-                "status": "error",
-                "message": (
-                    "🚨 Oops! Something went wrong while processing your message.\n"
-                    f"Details: {str(e)}\n"
-                    "Please try again or contact support if the issue persists."
-                ),
-            }
+            # Loguear el error y retornar mensaje de fallback (siempre string)
+            response = (
+                "🚨 Oops! Something went wrong while processing your message.\n"
+                f"Details: {str(e)}\n"
+                "Please try again or contact support if the issue persists."
+            )
         return response
