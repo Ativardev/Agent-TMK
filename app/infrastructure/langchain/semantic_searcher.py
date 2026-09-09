@@ -27,7 +27,10 @@ class SemanticSearcher:
         ]
 
         self.vectorstore = Chroma.from_documents(
-            documents, self.embeddings, persist_directory="./chroma_classes_db"
+            documents,
+            self.embeddings,
+            persist_directory="./chroma_classes_db",
+            collection_metadata={"hnsw:space": "cosine"},
         )
         self.vectorstore.persist()
         print(f"✅ Vectorstore: {len(catalogo)} clases indexadas")
