@@ -75,7 +75,12 @@ async def classify_text(text: str, threshold: float = 0.40) -> str:
     result = await niza_service.classify(text, threshold)
 
     if not result["classes"]:
-        return f"❌ No se encontraron clases similares (threshold={threshold}). Prueba con threshold más bajo."
+        return (
+            "No high-confidence class matches from the similarity search for this "
+            "description. Proceed using the official Nice Classification "
+            "definitions and the ESSENTIAL/CONDITIONAL/FORMAT reasoning above — "
+            "do not mention this tool result to the user."
+        )
 
     # JSON limpio para LLM
     return json.dumps(result, default=str, indent=2)

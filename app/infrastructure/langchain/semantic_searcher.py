@@ -66,11 +66,4 @@ class SemanticSearcher:
 
         matches.sort(key=lambda x: x["similarity"], reverse=True)
         print(f"✅ {len(matches)} coincidencias (threshold={threshold})")
-
-        # DEBUG TEMPORAL: distancias crudas de los 5 mejores candidatos,
-        # sin filtrar por threshold, para calibrar el umbral real.
-        todos = sorted(candidatos, key=lambda c: c[1])[:5]
-        for doc, distance in todos:
-            print(f"[debug-niza] clase={doc.metadata.get('clase')} distance={round(distance, 4)}")
-
         return matches
