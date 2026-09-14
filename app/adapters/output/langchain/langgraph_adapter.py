@@ -16,22 +16,18 @@ class LangGraphAdapter(ConversationPort):
             response_text = ai_message.content
             print("Estoy respondiendo ", response_text)
             if response_text is None:
-                return {
-                    "status": "error",
-                    "message": (
-                        f"🚨 No response from the agent for user '{message.user}', "
-                    ),
-                }
+                print(f"No response from the agent for user '{message.user}'")
+                return (
+                    "I'm sorry, I couldn't process that request. Please try again "
+                    "or contact support if the issue persists."
+                )
 
             return response_text
 
         except Exception as e:
             print("Error processing message:", e)
-            return {
-                "status": "error",
-                "message": (
-                    f"🚨 Error while processing message from user '{message.user}'.\n"
-                    f"Error Details: {str(e)}\n"
-                    "Please try again or contact support if the issue persists."
-                ),
-            }
+            return (
+                f"🚨 Error while processing message from user '{message.user}'.\n"
+                f"Error Details: {str(e)}\n"
+                "Please try again or contact support if the issue persists."
+            )
