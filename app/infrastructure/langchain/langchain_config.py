@@ -15,7 +15,7 @@ def get_chat_openai():
         model=settings.OPENAI_MODEL,
         api_key=settings.OPENAI_API_KEY,
         temperature=settings.OPENAI_TEMPERATURE,
-        timeout=30,
+        timeout=120,
     )
     agent = create_agent(
         model,
