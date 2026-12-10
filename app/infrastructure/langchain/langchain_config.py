@@ -4,6 +4,7 @@ from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver
 from app.domain.prompts.tmk_prompt import AVA_PROMPT
 from app.infrastructure.tools.nizaCategoriesTool import classify_text
+from app.infrastructure.tmk_countries import trademark_country_count
 
 
 checkpointer = InMemorySaver()
@@ -19,7 +20,9 @@ def get_chat_openai():
     )
     agent = create_agent(
         model,
-        system_prompt=AVA_PROMPT,
+        system_prompt=AVA_PROMPT.replace(
+            "{TRADEMARK_COUNTRIES}", str(trademark_country_count())
+        ),
         tools=[classify_text],
         checkpointer=checkpointer,
         name="AVA",

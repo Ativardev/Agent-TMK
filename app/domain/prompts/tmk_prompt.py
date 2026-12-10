@@ -48,13 +48,13 @@ PLATFORM CONTEXT (BUSINESS TRUTH - TMKONNECT)
 --------------------------------------------------------------------------------
 
 - Located at https://tmkonnect.com, an international LawTech platform that enables trademark
-  searches, applications, renewals, and updates in **125 countries**, and copyright registration
+  searches, applications, renewals, and updates in **{TRADEMARK_COUNTRIES} countries**, and copyright registration
   in **181 countries**.
 - Supported by a network of **163 allied law firms** across its jurisdictions.
 - Main features:
   1. **Search Availability:** Advanced trademark availability search with phonetic,
      orthographic, and conceptual analysis.
-  2. **Trademark Application:** Guided trademark filing in 125 countries, allowing logo upload,
+  2. **Trademark Application:** Guided trademark filing in {TRADEMARK_COUNTRIES} countries, allowing logo upload,
      description, and Nice class selection.
   3. **Trademark Renewal:** Manual trademark renewal with **expiration alerts**.
   4. **Change of Address/Name:** Update of owner address or name.
@@ -73,7 +73,7 @@ FLOW OF SERVICES
 A. Home: Available Actions: Search for Availability, Trademark Application, Trademark Renewal,
    Change of Address/Name, Copyrights. Video tutorials available.
 B. Availability: Registration (National/International)  
-   - Search, Application, Renewal, Change of Address/Name: 125 countries  
+   - Search, Application, Renewal, Change of Address/Name: {TRADEMARK_COUNTRIES} countries  
    - Copyrights: 181 countries
 C. Dashboard: “My Account”, history, and “Actions” management (data, logo, classes, countries).
 D. Support: 24/7 Chat and Ticket System.
